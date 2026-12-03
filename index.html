@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Harish · Portfolio: AI, data, and finance projects</title>
-<meta name="description" content="Fifteen end-to-end projects across AI engineering, data engineering, data science, analytics, finance and systems, each with a live demo and tested code.">
+<meta name="description" content="Sixteen end-to-end projects across AI engineering, data engineering, data science, analytics, finance and systems, each with a live demo and tested code.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -120,6 +120,10 @@ const P = {
     what: "A bank-style behavioral scorecard on 30,000 real accounts, independently rebuilt in R, with loss forecasting and a stress test.",
     result: "R validation caught two bugs. 'Default' in the data means a missed payment, not a loss, which would overstate losses by about 19×.",
     tags: ["Python", "R", "SQL", "WoE / IV", "Basel stress test"] },
+  aml: { title: "AML Investigation Casebook", img: "aml", live: "https://aml-investigation-casebook.vercel.app", repo: "aml-investigation-casebook",
+    what: "Transaction-monitoring rules on IBM's 5M-transaction AML dataset, tuned to analyst capacity, and four alerts investigated end to end, two to a SAR narrative.",
+    result: "48% of laundering schemes reached on unseen data with 600 alerts per five days; all four case decisions match IBM's labels.",
+    tags: ["AML", "Transaction monitoring", "SAR writing", "SQL / DuckDB", "Python"] },
   fraud: { title: "Card Fraud Detection", img: "fraud", live: "https://card-fraud-detection-eight.vercel.app", repo: "card-fraud-detection",
     what: "A fraud model on 284,807 real card transactions, judged by analyst review capacity and euros saved.",
     result: "Reviewing 0.1% of transactions catches 69% of fraud. The anomaly detector and the 'largest amounts' rule both failed.",
@@ -168,10 +172,10 @@ const P = {
 const ROLES = [
   { id: "ai", name: "AI Engineering", blurb: "Agents, retrieval, evaluation and serving: systems where a model is one part and the guardrails around it matter as much.", items: ["waybill", "jetway", "shelf", "lanebench"] },
   { id: "data-engineering", name: "Data Engineering", blurb: "Pipelines that are incremental, idempotent and tested, with contracts that keep bad data out of the tables people query.", items: ["shelf", "supplychain", "lakehouse", "ridgeline"] },
-  { id: "data-science", name: "Data Science & ML", blurb: "Models judged by the decision they drive, validated on later or held-out data, with fairness and calibration checked.", items: ["credit", "fraud", "demand", "retention", "jetway"] },
+  { id: "data-science", name: "Data Science & ML", blurb: "Models judged by the decision they drive, validated on later or held-out data, with fairness and calibration checked.", items: ["credit", "fraud", "aml", "demand", "retention", "jetway"] },
   { id: "supply-chain", name: "Supply Chain & Operations", blurb: "Inventory, vendors, freight and routing: the data and decisions that keep product moving from suppliers to shelves.", items: ["supplychain", "shelf", "demand", "purchasing", "waybill", "haulroute", "lanebench"] },
-  { id: "analytics", name: "Analytics & BI", blurb: "From raw tables to answers a business can act on, with the cleaning and the caveats shown, not hidden.", items: ["ridgeline", "supplychain", "purchasing", "retention", "fraud", "fpa"] },
-  { id: "finance", name: "Finance, Treasury & FP&A", blurb: "Close, reconcile, plan and explain. Built in Excel the way finance teams build, with a web view on top.", items: ["treasury", "fpa", "credit"] },
+  { id: "analytics", name: "Analytics & BI", blurb: "From raw tables to answers a business can act on, with the cleaning and the caveats shown, not hidden.", items: ["ridgeline", "aml", "supplychain", "purchasing", "retention", "fraud", "fpa"] },
+  { id: "finance", name: "Finance, Treasury & FP&A", blurb: "Close, reconcile, plan and explain. Built in Excel the way finance teams build, with a web view on top.", items: ["aml", "treasury", "fpa", "credit"] },
   { id: "software", name: "Software & Systems", blurb: "Performance, correctness and clean architecture: compiled code, typed front ends and services with tests.", items: ["haulroute", "waybill", "lakehouse"] },
   { id: "ventures", name: "Investment & Ventures", blurb: "An equity research initiation, a seed-stage venture memo and a technology commercialization assessment, each built from cited primary sources with a live model.", items: ["aso", "venture", "techcomm", "lakehouse"] },
 ];
@@ -186,7 +190,7 @@ document.getElementById("links").innerHTML = [
   ME.phone && `<a class="btn" href="tel:+1${ME.phone.replace(/\D/g, "")}">${ME.phone}</a>`,
 ].filter(Boolean).join("");
 document.getElementById("stats").innerHTML = [
-  [15, "projects + 3 business cases"], [ROLES.filter(r => r.items.length).length, "role areas"],
+  [16, "projects + 3 business cases"], [ROLES.filter(r => r.items.length).length, "role areas"],
   ["Python · SQL", "plus C++, TypeScript, R"], ["Excel · Power BI", "for the finance work"],
 ].map(([b, s]) => `<div><b class="${typeof b === "number" ? "" : "text"}">${b}</b><span>${s}</span></div>`).join("");
 document.getElementById("nav").innerHTML = ROLES.map(r => `<a href="#${r.id}">${r.name}</a>`).join("");
